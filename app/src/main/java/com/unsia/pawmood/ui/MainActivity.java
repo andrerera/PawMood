@@ -27,7 +27,15 @@ import com.google.android.material.tabs.TabLayoutMediator;
 import com.unsia.pawmood.R;
 import com.unsia.pawmood.data.PawRepository;
 import com.unsia.pawmood.model.CareLog;
+import android.Manifest;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.content.pm.PackageManager;
+import android.os.Build;
 
+import androidx.core.app.ActivityCompat;
+import androidx.core.app.NotificationCompat;
+import androidx.core.app.NotificationManagerCompat;
 /**
  * Activity utama PawMood — Panduan Bahasa Tubuh Kucing & Kalkulator Usia Anabul.
  * Menerapkan seluruh materi Sesi 1–5 dengan UI ceria & animasi ringan.
@@ -37,6 +45,7 @@ public class MainActivity extends AppCompatActivity
 
     private static final String TAG = MainActivity.class.getSimpleName();
     private static final String KEY_TAB = "active_paw_tab";
+    private static final String CHANNEL_REMINDER_ID = "pawmood_care_reminder";
 
     private DrawerLayout drawerLayout;
     private ViewPager2 viewPager;
@@ -56,6 +65,9 @@ public class MainActivity extends AppCompatActivity
                                 viewPager.setCurrentItem(3, true);
                                 Log.i(TAG, "Catatan baru ditambahkan untuk: " + log.getCatName());
                                 Toast.makeText(this, "Jadwal " + log.getCatName() + " tersimpan! 🐾", Toast.LENGTH_SHORT).show();
+                                if (log.isReminderEnabled()) {
+                                    showCareReminderNotification(log);
+                                }
                             }
                         }
                     }
@@ -66,6 +78,7 @@ public class MainActivity extends AppCompatActivity
         super.onCreate(savedInstanceState);
         Log.d(TAG, "Lifecycle: onCreate()");
         setContentView(R.layout.activity_main);
+        createReminderNotificationChannel();
 
         if (savedInstanceState != null) {
             savedTab = savedInstanceState.getInt(KEY_TAB, 0);
@@ -162,7 +175,39 @@ public class MainActivity extends AppCompatActivity
             Toast.makeText(this, "Aplikasi Maps tidak ditemukan", Toast.LENGTH_SHORT).show();
         }
     }
+    private void createReminderNotificationChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationChannel channel = new NotificationChannel(
+                    CHANNEL_REMINDER_ID,
+                    "Pengingat Perawatan Anabul",
+                    NotificationManager.IMPORTANCE_HIGH
+            );
+            channel.setDescription("Notifikasi jadwal vaksin, grooming, dan perawatan kucing");
+            NotificationManager nm = getSystemService(NotificationManager.class);
+            if (nm != null) {
+                nm.createNotificationChannel(channel);
+            }
+        }
+    }
 
+    private void showCareReminderNotification(CareLog log) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                && ActivityCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.POST_NOTIFICATIONS}, 101);
+            return;
+        }
+
+        NotificationCompat.Builder builder = new NotificationCompat.Builder(this, CHANNEL_REMINDER_ID)
+                .setSmallIcon(R.drawable.ic_paw_white)
+                .setContentTitle("Pengingat PawMood: " + log.getCatName())
+                .setContentText(log.getCareType() + " • " + log.getFormattedSchedule())
+                .setPriority(NotificationCompat.PRIORITY_HIGH)
+                .setAutoCancel(true);
+
+        NotificationManagerCompat.from(this).notify((int) System.currentTimeMillis(), builder.build());
+    }
+    
     private void showAboutDialog() {
         int favCount = PawRepository.getInstance().countFavorites();
         new AlertDialog.Builder(this)
