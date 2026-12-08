@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PawMood</string>
+    <string name="app_tagline">Bahasa Tubuh Kucing &amp; Usia Anabul 🐾</string>
+    <string name="title_signal_detail">Arti Sinyal Kucing</string>
+    <string name="title_age_calculator">Kalkulator Usia Anabul</string>
+    <string name="title_add_care_log">Catat Jadwal Anabul</string>
+    <string name="nav_open">Buka menu</string>
+    <string name="nav_close">Tutup menu</string>
+    <string name="share_via">Bagikan melalui</string>
+    <string name="empty_list">Belum ada data di tab ini 🐱\nKetuk tombol + untuk mencatat jadwal anabul.</string>
+    <string name="about_pawmood">PawMood v1.0\n\nTugas 1 Pemrograman Bergerak (Sesi 1–5)\nUniversitas Siber Asia — PJJ Informatika S1\n\nReferensi Ilmiah:\n• 2021 AAHA/AAFP Feline Life Stage Guidelines\n• International Cat Care &amp; Cat Care Society</string>
+
+    <string-array name="care_types_array">
+        <item>Vaksin Tahunan / Booster</item>
+        <item>Grooming &amp; Potong Kuku</item>
+        <item>Obat Cacing / Vitamin</item>
+        <item>Pemeriksaan Dokter Hewan</item>
+        <item>Observasi Mood Harian</item>
+    </string-array>
+</resources>

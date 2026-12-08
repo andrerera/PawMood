@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="paw_coral">#FF7A59</color>
+    <color name="paw_coral_dark">#E05A3A</color>
+    <color name="paw_mint">#2EC4B6</color>
+    <color name="paw_plum">#3D2C4E</color>
+    <color name="paw_cream_bg">#FFF9F5</color>
+    <color name="paw_card_white">#FFFFFF</color>
+    <color name="paw_soft_peach">#FFEBE3</color>
+    <color name="text_primary">#2D1E3E</color>
+    <color name="text_secondary">#6B5B7B</color>
+    <color name="mood_happy">#2EC4B6</color>
+    <color name="mood_curious">#F59E0B</color>
+    <color name="mood_alert">#EF476F</color>
+    <color name="white">#FFFFFF</color>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_age_calc"
+        android:icon="@drawable/ic_calc"
+        android:orderInCategory="10"
+        android:title="Kalkulator Usia"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/action_find_vet"
+        android:orderInCategory="20"
+        android:title="Cari Dokter Hewan Terdekat"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_about"
+        android:orderInCategory="30"
+        android:title="Tentang PawMood"
+        app:showAsAction="never" />
+</menu>

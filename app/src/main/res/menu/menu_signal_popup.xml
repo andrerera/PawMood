@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/popup_signal_detail" android:title="Lihat Penjelasan Lengkap" />
+    <item android:id="@+id/popup_signal_fav" android:title="Simpan / Hapus Favorit" />
+    <item android:id="@+id/popup_signal_share" android:title="Bagikan ke Teman" />
+</menu>

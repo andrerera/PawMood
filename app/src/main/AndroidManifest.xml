@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.PawMood">
+
+        <!-- Sesi 3: Main Launcher Activity -->
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.PawMood.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Sesi 3 & 5: Detail Bahasa Tubuh Kucing (Ancestral Up Navigation) -->
+        <activity
+            android:name=".ui.SignalDetailActivity"
+            android:exported="false"
+            android:label="@string/title_signal_detail"
+            android:parentActivityName=".ui.MainActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".ui.MainActivity" />
+        </activity>
+
+        <!-- Sesi 3 & 4: Kalkulator Usia Anabul (AAHA/AAFP 2021) -->
+        <activity
+            android:name=".ui.AgeCalculatorActivity"
+            android:exported="false"
+            android:label="@string/title_age_calculator"
+            android:parentActivityName=".ui.MainActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".ui.MainActivity" />
+        </activity>
+
+        <!-- Sesi 3 & 5: Form Catat Perawatan / Vaksin Anabul (terima ACTION_SEND) -->
+        <activity
+            android:name=".ui.AddCareLogActivity"
+            android:exported="true"
+            android:label="@string/title_add_care_log"
+            android:parentActivityName=".ui.MainActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".ui.MainActivity" />
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
+    </application>
+</manifest>

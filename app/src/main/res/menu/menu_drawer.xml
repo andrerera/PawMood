@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="single">
+        <item android:id="@+id/nav_tail" android:icon="@drawable/ic_paw" android:title="Bahasa Ekor" />
+        <item android:id="@+id/nav_ears" android:icon="@drawable/ic_paw" android:title="Telinga &amp; Mata" />
+        <item android:id="@+id/nav_sound" android:icon="@drawable/ic_paw" android:title="Suara &amp; Sikap" />
+        <item android:id="@+id/nav_care_logs" android:icon="@drawable/ic_calendar" android:title="Log Perawatan Anabul" />
+    </group>
+    <item android:title="Alat Pintar Anabul">
+        <menu>
+            <item android:id="@+id/nav_calculator" android:icon="@drawable/ic_calc" android:title="Kalkulator Usia (AAHA)" />
+            <item android:id="@+id/nav_vet_maps" android:icon="@drawable/ic_map" android:title="Dokter Hewan Terdekat" />
+            <item android:id="@+id/nav_about" android:icon="@drawable/ic_info" android:title="Tentang PawMood" />
+        </menu>
+    </item>
+</menu>

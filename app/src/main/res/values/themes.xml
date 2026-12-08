@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.PawMood" parent="Theme.MaterialComponents.Light.DarkActionBar">
+        <item name="colorPrimary">@color/paw_coral</item>
+        <item name="colorPrimaryVariant">@color/paw_coral_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/paw_mint</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="android:statusBarColor">@color/paw_coral_dark</item>
+    </style>
+
+    <style name="Theme.PawMood.NoActionBar" parent="Theme.PawMood">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+</resources>

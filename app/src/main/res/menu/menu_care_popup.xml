@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/popup_care_dial" android:title="Telepon Klinik Hewan" />
+    <item android:id="@+id/popup_care_share" android:title="Bagikan Jadwal" />
+    <item android:id="@+id/popup_care_delete" android:title="Hapus Catatan" />
+</menu>
